@@ -12,3 +12,4 @@ async def ping(event):
     message = await event.reply("**Pong!**")
     delta = time.monotonic() - start
     await message.edit(f"**Pong!**\nTook `{delta:.3f}` seconds")
+    raise events.StopPropagation
