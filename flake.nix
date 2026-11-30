@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    bepis-bot.url = "git+file:./bepis_bot";
+    bepis-bot.url = "github:udf/bepis_bot";
   };
 
   outputs =

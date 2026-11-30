@@ -7,15 +7,15 @@
       "locked": {
         "lastModified": 1796050686,
         "narHash": "sha256-cYncVUmwCmg3oyUrwuEWtdkh4FMa032nJD+gE0cm9wo=",
-        "ref": "refs/heads/master",
+        "owner": "udf",
+        "repo": "bepis_bot",
         "rev": "c0f282dae3cb12b7c749660bcccbe6396aae05d6",
-        "revCount": 11,
-        "type": "git",
-        "url": "file:./bepis_bot"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:./bepis_bot"
+        "owner": "udf",
+        "repo": "bepis_bot",
+        "type": "github"
       }
     },
     "nixpkgs": {
