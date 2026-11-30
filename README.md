@@ -6,21 +6,57 @@ A bot for showing MTProto events: @[StringifyBot]
 
 ## Requirements
 
-- The [Nix package manager](Nix)
-- A brain definitely
+- The Nix package manager with flakes enabled
+- A Telegram application API ID and API hash
+- A Telegram bot token created with BotFather
+- A brain definitely, maybe two
 
-[Nix]: https://nixos.org/
+## Telegram credentials
 
----
+Obtain credentials from the following places:
 
-## Installation and Setup
+1. Create a Telegram application at <https://my.telegram.org/apps>
+2. Create a bot and obtain its token from [BotFather]
 
-1.  `cp config.example.py config.py`
-1.  Follow this [link][my telegram] and login with your phone number
-1.  A "Create New Application" window will appear. Fill in your application details. There is no need to enter any URL, and only the first two fields (App title and Short name) can currently be changed later.
-1.  Click on Create application at the end.
-1.  Add your api id, api hash, and other information to `config.py`
-    - To get the `token`, you must create a bot with botfather
-1.  Run the bot with `nix develop --command python bot.py`
+[BotFather]: https://t.me/BotFather
 
-#### Remember that your API hash is secret and Telegram won’t let you revoke it. Don’t post it anywhere!
+Credentials are supplied through environment variables:
+
+- `TG_API_ID`: Telegram application API ID
+- `TG_API_HASH`: Telegram application API hash
+- `TG_BOT_TOKEN`: Telegram bot token
+- `TELETHON_SESSION_PATH` (optional): Telethon session name, defaulting to `bot`
+
+Your API hash and bot token are secrets. Do not place them in a Nix expression or commit them to source control.
+
+## Run with Nix flakes
+
+From the repository directory:
+
+```sh
+TG_API_ID=1234 \
+TG_API_HASH='<api hash>' \
+TG_BOT_TOKEN='<bot token>' \
+nix run
+```
+
+Or build the application and run it separately:
+
+```sh
+nix build
+./result/bin/stringifybot
+```
+
+To enter the development environment:
+
+```sh
+nix develop
+```
+
+Inside the development shell, set the environment variables and run:
+
+```sh
+python bot.py
+```
+
+The session is stored in the working directory under `bot.session` by default. If the bot runs as a service or is otherwise persistent, set `TELETHON_SESSION_PATH` to an absolute session path or run it from a directory with a persistent writable data volume.

@@ -1,40 +1,77 @@
 {
-  description = "StringifyBot development environment";
+  description = "StringifyBot Telegram bot";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    bepis-bot.url = "git+file:./bepis_bot";
   };
 
   outputs =
-    inputs:
+    {
+      self,
+      nixpkgs,
+      bepis-bot,
+    }:
     let
-      inherit (inputs.nixpkgs) lib;
-      nixpkgs = inputs.nixpkgs;
-      forSystems =
-        systems: function: lib.genAttrs systems (system: function nixpkgs.legacyPackages.${system});
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      forAllSystems = nixpkgs.lib.genAttrs systems;
     in
     {
-      devShells = forSystems [ "x86_64-linux" ] (
-        pkgs:
+      packages = forAllSystems (
+        system:
         let
-          pythonPkg = pkgs.python3.withPackages (ps: [
-            (pkgs.python3Packages.callPackage ./packages/bprint.nix { })
-            ps.telethon
-          ]);
+          pkgs = nixpkgs.legacyPackages.${system};
+          python = pkgs.python3;
+          beautyPrint = python.pkgs.callPackage ./packages/bprint.nix { };
+          bepisBot = python.pkgs.callPackage bepis-bot.lib.bepisBot { };
+        in
+        {
+          default = python.pkgs.callPackage ./packages/stringifybot.nix {
+            inherit beautyPrint bepisBot;
+          };
+        }
+      );
+
+      apps = forAllSystems (
+        system:
+        let
+          package = self.packages.${system}.default;
+        in
+        {
+          default = {
+            type = "app";
+            program = "${package}/bin/stringifybot";
+          };
+        }
+      );
+
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
         in
         {
           default = pkgs.mkShell {
+            packages = [
+              (pkgs.python3.withPackages (ps: [
+                ps.telethon
+                (pkgs.python3.pkgs.callPackage ./packages/bprint.nix { })
+                (pkgs.python3.pkgs.callPackage bepis-bot.lib.bepisBot { })
+              ]))
+            ];
             shellHook = ''
-              export NIX_PYTHON_PATH="${lib.getExe pythonPkg}"
+              export PYTHONPATH="$PWD/bepis_bot''${PYTHONPATH:+:$PYTHONPATH}"
             '';
-
-            packages = [ pythonPkg ];
           };
         }
       );
 
       lib = {
         bprint = ./packages/bprint.nix;
+        bepisBot = bepis-bot.lib.bepisBot;
       };
     };
 }
