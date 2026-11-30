@@ -1,6 +1,6 @@
 # StringifyBot
 
-A bot for showing MTProto events: @[StringifyBot]
+A bot for showing MTProto events: [@StringifyBot]
 
 [StringifyBot]: https://t.me/StringifyBot
 
