@@ -13,6 +13,7 @@
       bepis-bot,
     }:
     let
+      inherit (nixpkgs) lib;
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -52,18 +53,21 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
+          pythonPkg = (
+            pkgs.python3.withPackages (ps: [
+              ps.telethon
+              (pkgs.python3.pkgs.callPackage ./packages/bprint.nix { })
+              (pkgs.python3.pkgs.callPackage bepis-bot.lib.bepisBot { })
+            ])
+          );
         in
         {
           default = pkgs.mkShell {
             packages = [
-              (pkgs.python3.withPackages (ps: [
-                ps.telethon
-                (pkgs.python3.pkgs.callPackage ./packages/bprint.nix { })
-                (pkgs.python3.pkgs.callPackage bepis-bot.lib.bepisBot { })
-              ]))
+              pythonPkg
             ];
             shellHook = ''
-              export PYTHONPATH="$PWD/bepis_bot''${PYTHONPATH:+:$PYTHONPATH}"
+              export NIX_PYTHON_PATH="${lib.getExe pythonPkg}"
             '';
           };
         }

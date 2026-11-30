@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796050686,
-        "narHash": "sha256-cYncVUmwCmg3oyUrwuEWtdkh4FMa032nJD+gE0cm9wo=",
+        "lastModified": 1796051761,
+        "narHash": "sha256-aqwWTS8flDmO21MKefIJ3PMqnQ4NIORm5xtBsF/ZQqI=",
         "owner": "udf",
         "repo": "bepis_bot",
-        "rev": "c0f282dae3cb12b7c749660bcccbe6396aae05d6",
+        "rev": "29c54ed2e4c08eda9665e5149e95829f100ab095",
         "type": "github"
       },
       "original": {
